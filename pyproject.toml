@@ -1,0 +1,27 @@
+[project]
+name = "scouting-desk"
+version = "0.1.0"
+description = "A simulated scouting desk designed to mimic a real-world scenario"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.uv]
+package = false
+required-version = ">=0.13.10,<0.14"
+
+[tool.uv.workspace]
+members = [
+    "ingest",
+    "api",
+    "agent",
+    "evals",
+]
+
+[tool.ruff]
+line-length = 80
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]

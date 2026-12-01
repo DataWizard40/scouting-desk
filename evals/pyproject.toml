@@ -1,0 +1,6 @@
+[project]
+name = "scouting-evals"
+version = "0.1.0"
+description = "Scores the agent against questions with known answers"
+requires-python = ">=3.12"
+dependencies = []

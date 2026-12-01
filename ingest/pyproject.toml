@@ -1,0 +1,6 @@
+[project]
+name = "scouting-ingest"
+version = "0.1.0"
+description = "Pulls Statcast data into Postgres"
+requires-python = ">=3.12"
+dependencies = []

@@ -1,0 +1,6 @@
+[project]
+name = "scouting-agent"
+version = "0.1.0"
+description = "Turns questions into API calls and sourced answers"
+requires-python = ">=3.12"
+dependencies = []

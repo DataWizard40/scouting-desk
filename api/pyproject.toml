@@ -1,0 +1,6 @@
+[project]
+name = "scouting-api"
+version = "0.1.0"
+description = "Typed endpoints over the scouting database"
+requires-python = ">=3.12"
+dependencies = []
