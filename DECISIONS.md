@@ -1,5 +1,11 @@
 # Decisions Made
 
+## 2026-12-04: Postgres in Docker Compose over a native Windows install
+The image and version are pinned in compose.yaml, so anyone who clones the repo gets an identical database with one command, and Postgres config never touches the host machine. The trade-off is that Docker Desktop must be running. I'll revisit if Docker Desktop causes problems on Windows that a native install would avoid.
+
+## 2026-12-04: PostgreSQL 18 over 19
+Local Docker and RDS should run the same major version so nothing behaves differently after deploy. 19 was released in November 2026 but is only in RDS's preview environment, which isn't for production; 18 is the newest version RDS fully supports, with standard support until February 2031. I'll revisit once RDS makes 19 generally available, and upgrade local and RDS together.
+
 ## 2026-12-01: Flat layout for services over src/ layout
 Services are applications, not importable libraries, so they don't need to be built or installed. The trade-off is that the src/ layout catches import mistakes that the flat layout can hide. I'll revisit if a shared/ package is added, since other services would need to import it.
 
