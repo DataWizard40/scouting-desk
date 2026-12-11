@@ -1,5 +1,23 @@
 # Decisions Made
 
+## 2026-12-11: Player IDs from the Chadwick register; display names from Statcast's player_name
+The Chadwick lookup (playerid_reverse_lookup) gives each player's Baseball Reference, FanGraphs and Retrosheet IDs, which Week 2 needs to connect Lahman. But it returns names in lowercase ("díaz", "edwin"), and title-casing them breaks real names ("McClanahan" becomes "Mcclanahan"), because the original capitalization isn't in the data. Statcast's player_name has correct capitalization and accents ("Díaz, Edwin"), so display names come from there, split on the first ", " to handle suffixes like "Acuña Jr., Ronald". Trade-off: player_name only covers pitchers. I'll revisit in Week 2, when the MLB Stats API can provide correctly capitalized names for every player.
+
+## 2026-12-11: mlb_played_first/last stored as SMALLINT, converted from floats
+The lookup returns debut and final seasons as floats (2016.0), because pandas uses floats for columns that can have missing values. They're stored as nullable SMALLINT so years read as years and missing values stay NULL. I'll revisit if a source starts returning partial seasons or non-year values.
+
+## 2026-12-11: Foreign key from pitches.pitcher to players
+A sample day (2025-06-01) found all 122 of 122 pitchers in the Chadwick register, so the risk of a missing player blocking the load is low. The foreign key guarantees every pitch has a named pitcher, so the agent can't return an unnamed ID. Trade-off: players must load before pitches, and a pitcher who debuts before the register updates would fail the load. I'll revisit if that happens.
+
+## 2026-12-07: release_speed as NUMERIC(4,1) over REAL
+Statcast reports speed to one decimal place, so NUMERIC(4,1) stores exactly what the source reports, and comparisons against eval answers are exact. REAL is smaller and faster but can store 101.4 as 101.40000153. I'll revisit if query performance on a full season becomes a problem.
+
+## 2026-12-07: Keep pitches with no speed as NULL, and store description
+Exploring one day (2025-06-01) found 7 of 4,215 rows with no release_speed, and they're two different things: 5 are automatic balls/strikes where no pitch was thrown, and 2 are real pitches with partial tracking. Dropping them would lose real game events, so they're kept with NULL speed, and description is stored so queries can exclude automatic_* rows when counting pitches thrown. I'll revisit if missing-speed rows grow beyond a small fraction over a full season.
+
+## 2026-12-07: Store game_date as DATE, converted during ingest
+Statcast returns game_date as a string. Storing a real DATE makes date ranges (first half vs. second half) correct by type, not by luck of the string format. I'll revisit if a source arrives with dates in another format.
+
 ## 2026-12-04: just over PowerShell scripts as the command runner
 One justfile at the root lists every command (`just --list`) and runs the same on Windows, Mac and Linux CI, so the repo isn't tied to my machine. It also loads .env for every command. Trade-off: one extra tool to install, plus a setting so it uses PowerShell on Windows. I'll revisit if contributors can't install it.
 
